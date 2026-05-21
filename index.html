@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Host | متجر بلو هوست</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- سكربت بايبال المربوط بحسابك يا نايف -->
+    <script src="https://www.paypal.com/sdk/js?client-id=AbokFydUb8CnS7D2zs5-smGaioTbqC7brdREL_GoZlbmp1MUXWzxhee2ebUvULstA5X_h1wnNwAsnMUr&currency=USD"></script>
+
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #151c2c;
+            --accent-color: #3b82f6;
+            --accent-hover: #2563eb;
+            --text-color: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #1e293b;
+            --success-color: #10b981;
+            --discord-color: #5865F2;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; padding-top: 80px; }
+
+        /* الهيدر المتطور مع نظام الحساب والسلة */
+        header {
+            background-color: rgba(21, 28, 44, 0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color); position: fixed; width: 100%; top: 0; z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 15px 30px;
+        }
+        .logo { font-size: 22px; font-weight: 700; color: var(--text-color); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .logo span { color: var(--accent-color); }
+        
+        nav { display: flex; align-items: center; gap: 20px; }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav ul li a { color: var(--text-muted); text-decoration: none; font-weight: 600; transition: 0.3s; }
+        nav ul li a:hover { color: var(--accent-color); }
+        
+        .header-buttons { display: flex; align-items: center; gap: 15px; }
+        
+        .cart-trigger {
+            background: var(--card-bg); border: 1px solid var(--border-color); color: #fff;
+            padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 8px;
+        }
+        .cart-count { background: red; color: #fff; font-size: 12px; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+
+        /* أزرار الحساب والبروفايل */
+        .login-btn { background: var(--accent-color); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .login-btn:hover { background: var(--accent-hover); }
+        
+        .profile-container { position: relative; display: none; }
+        .profile-img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--accent-color); cursor: pointer; object-fit: cover; }
+        .profile-dropdown {
+            position: absolute; top: 50px; left: 0; background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: 8px; width: 220px; padding: 15px; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.5); z-index: 1001; text-align: right;
+        }
+        .profile-dropdown h4 { font-size: 14px; margin-bottom: 2px; color: #fff; }
+        .profile-dropdown p { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
+        .profile-dropdown a { display: block; color: var(--text-color); text-decoration: none; padding: 6px 0; font-size: 14px; }
+        .profile-dropdown a:hover { color: var(--accent-color); }
+        .logout-btn { color: #ef4444 !important; cursor: pointer; margin-top: 5px; }
+
+        /* البانر الترحيبي */
+        .hero { padding: 100px 20px 80px; text-align: center; background: radial-gradient(circle at center, #1e293b 0%, var(--bg-color) 70%); }
+        .hero .alert-text { color: #eab308; font-weight: 700; font-size: 18px; margin-bottom: 10px; display: block; }
+        .hero h1 { font-size: 42px; margin-bottom: 15px; font-weight: 700; }
+        .hero h1 span { color: var(--accent-color); }
+        .hero p { color: var(--text-muted); font-size: 18px; max-width: 650px; margin: 0 auto 30px; }
+        .btn-hero { display: inline-block; background-color: var(--accent-color); color: #fff; text-decoration: none; padding: 12px 35px; border-radius: 8px; font-weight: 700; transition: 0.3s; }
+
+        .section-title { text-align: center; margin: 70px 0 40px; font-size: 30px; font-weight: 700; }
+        .section-title::after { content: ''; display: block; width: 50px; height: 4px; background-color: var(--accent-color); margin: 10px auto 0; border-radius: 2px; }
+
+        /* لماذا تختارنا */
+        .features-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; padding: 0 20px; }
+        .feat-box { background: var(--card-bg); border: 1px solid var(--border-color); padding: 30px 20px; text-align: center; border-radius: 12px; }
+        .feat-box i { font-size: 40px; color: var(--accent-color); margin-bottom: 15px; }
+        .btn-discord { display: inline-flex; align-items: center; gap: 8px; background-color: var(--discord-color); color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; margin-top: 15px; }
+
+        /* نظام التبويبات والكروت للشبكة */
+        .tabs-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .tabs-headers { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+        .tab-btn { background-color: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-color); padding: 10px 25px; font-weight: 600; cursor: pointer; border-radius: 8px; }
+        .tab-btn.active, .tab-btn:hover { background-color: var(--accent-color); border-color: var(--accent-color); }
+        .tab-content { display: none; }
+        .tab-content.active { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+
+        .card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 25px; text-align: center; position: relative; transition: 0.3s; overflow: hidden; }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent-color); }
+        .card.featured { border-color: var(--success-color); }
+        .badge { position: absolute; top: 15px; left: -30px; background-color: var(--success-color); color: #fff; padding: 4px 30px; font-size: 11px; transform: rotate(-45deg); font-weight: bold; }
+        .price { font-size: 30px; font-weight: 700; margin-bottom: 20px; }
+        .price span { font-size: 14px; color: var(--text-muted); }
+        .features-list { list-style: none; text-align: right; margin-bottom: 25px; font-size: 14px; }
+        .features-list li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.03); display: flex; align-items: center; gap: 10px; }
+        .features-list li i { color: var(--accent-color); width: 18px; }
+        .btn-add { display: block; width: 100%; background-color: var(--accent-color); color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+        /* نوافذ تسجيل الدخول والسلة */
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 3000; display: flex; align-items: center; justify-content: center; display: none; }
+        .modal-content { background: var(--card-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 12px; width: 90%; max-width: 400px; text-align: center; }
+        .modal-content h3 { margin-bottom: 20px; }
+        .modal-content input { width: 100%; padding: 10px; margin-bottom: 15px; background: var(--bg-color); border: 1px solid var(--border-color); color: #fff; border-radius: 6px; text-align: right; }
+        .modal-submit { width: 100%; background: var(--accent-color); color: #fff; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-bottom: 10px; }
+        .google-login-btn { width: 100%; background: #fff; color: #000; border: none; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+        .cart-sidebar { position: fixed; top: 0; left: -400px; width: 380px; height: 100%; background: var(--card-bg); border-right: 1px solid var(--border-color); z-index: 2000; padding: 30px 20px; transition: 0.3s ease; box-shadow: 5px 0 15px rgba(0,0,0,0.5); overflow-y: auto; }
+        .cart-sidebar.open { left: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        .close-cart { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .btn-remove { background: none; border: none; color: #ef4444; cursor: pointer; }
+        .cart-total { font-size: 18px; font-weight: 700; display: flex; justify-content: space-between; margin: 20px 0; }
+
+        /* الأسئلة الشائعة */
+        .faq-section { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+        .faq-item { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 15px; overflow: hidden; }
+        .faq-question { padding: 18px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .faq-answer { padding: 0 18px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; color: var(--text-muted); }
+        .faq-item.active .faq-answer { padding: 15px 18px; max-height: 200px; border-top: 1px solid var(--border-color); }
+
+        /* نظام الإدارة السري */
+        .admin-section { max-width: 1200px; margin: 60px auto; padding: 20px; background: #111827; border: 1px dashed red; border-radius: 12px; }
+        .admin-table { width: 100%; border-collapse: collapse; margin-top: 15px; text-align: right; font-size: 14px; }
+        .admin-table th, .admin-table td { padding: 12px; border: 1px solid var(--border-color); }
+        .admin-table th { background: var(--card-bg); color: var(--accent-color); }
+
+        .grid-section { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .payments { background-color: var(--card-bg); border-top: 1px solid var(--border-color); padding: 15px 0; text-align: center; margin-top: 60px; font-size: 14px; color: var(--text-muted); }
+        footer { text-align: center; padding: 25px; color: var(--text-muted); border-top: 1px solid var(--border-color); }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo"><i class="fa-solid fa-cloud-bolt" style="color:var(--accent-color)"></i> BLUE<span>HOST</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#">الرئيسية</a></li>
+                    <li><a href="#servers">الخوادم</a></li>
+                    <li><a href="#files">الملفات</a></li>
+                    <li><a href="#onesync">الون سينك</a></li>
+                </ul>
+                <div class="header-buttons">
+                    <button class="cart-trigger" onclick="toggleCart()">
+                        <i class="fa-solid fa-shopping-cart"></i> السلة <span class="cart-count" id="cart-count">0</span>
+                    </button>
+                    <!-- أزرار الحساب البرمجية المحاكاة -->
+                    <button class="login-btn" id="login-trigger-btn" onclick="openLoginModal()">تسجيل الدخول</button>
+                    <div class="profile-container" id="user-profile-block">
+                        <img src="https://api.dicebear.com/7.x/bottts/svg?seed=BlueHostUser" class="profile-img" onclick="toggleProfileDropdown()">
+                        <div class="profile-dropdown" id="profile-dropdown-menu">
+                            <h4 id="user-display-name">المستخدم</h4>
+                            <p id="user-display-email">user@bluehost.com</p>
+                            <a href="#" onclick="alert('اشتراكاتك الحالية فارغة أو قيد التفعيل التلقائي بعد الدفع')"><i class="fa-solid fa-box-open"></i> اشتراكاتي</a>
+                            <a href="#" class="logout-btn" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- نافذة تسجيل الدخول المنبثقة -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <h3>سجل دخولك لفتح السلة والشراء</h3>
+            <input type="text" id="login-name" placeholder="الاسم الكامل" value="نايف الحربي">
+            <input type="email" id="login-email" placeholder="البريد الإلكتروني" value="nayef@gmail.com">
+            <input type="password" placeholder="كلمة المرور">
+            <button class="modal-submit" onclick="loginUser('email')">تسجيل الدخول بالبريد</button>
+            <button class="google-login-btn" onclick="loginUser('google')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_\" G\"_Logo.svg" width="18" style="margin-left:8px;"> الدخول عبر حساب قوقل
+            </button>
+        </div>
+    </div>
+
+    <!-- السلة الجانبية -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>سلة التسوق</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div id="cart-status-msg" style="color:#ef4444; font-size:13px; text-align:center; margin-bottom:10px; display:none;">⚠️ يجب تسجيل الدخول أولاً لإتمام عملية الشراء!</div>
+        <div class="cart-items" id="cart-items">
+            <p style="color: var(--text-muted); text-align: center;">السلة فارغة حالياً</p>
+        </div>
+        <div class="cart-total">
+            <span>الإجمالي:</span>
+            <span>$<span id="cart-total-val">0.00</span></span>
+        </div>
+        <div id="paypal-button-container"></div>
+    </div>
+
+    <!-- هيرو الهوية -->
+    <section class="hero">
+        <span class="alert-text">⚠️ لا تفتح سيرفرك إلا وأنت مختار من Respect Blue</span>
+        <h1>مرحبًا بك في متجر <span>BLUE HOST</span></h1>
+        <p>نوفر لك الخوادم الأكثر استقراراً وقوة لحماية سيرفر الـ Roleplay الخاص بك مع تركيب وضبط متكامل.</p>
+        <a href="#servers" class="btn-hero">ابدأ مغامرتك معنا</a>
+    </section>
+
+    <!-- لماذا تختارنا والدعم الفني -->
+    <section class="features-container">
+        <h2 class="section-title">لماذا تختارنا ؟</h2>
+        <div class="features-grid">
+            <div class="feat-box">
+                <i class="fa-solid fa-headset"></i>
+                <h3>دعم فني 24 ساعة</h3>
+                <p>تحتاج لمساعدة أو واجهتك مشكلة؟ فريقنا متواجد دائماً، تواصل معنا فوراً.</p>
+                <a href="https://discord.gg/KXqB7dvfs" target="_blank" class="btn-discord"><i class="fa-brands fa-discord"></i> ديسكورد الدعم الفني</a>
+            </div>
+            <div class="feat-box">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>أداء وسرعة فائقة</h3>
+                <p>خوادم مجهزة بالكامل بأحدث معالجات وهاردسك NvME لضمان تشغيل السكريبتات بسلاسة.</p>
+            </div>
+            <div class="feat-box">
+                <i class="fa-solid fa-shield-virus"></i>
+                <h3>حماية حقيقية وقوية</h3>
+                <p>أنظمة متطورة لصد هجمات الـ DDoS وضمان استقرار سيرفرك بدون أي تقطيع.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- الخوادم الكاملة -->
+    <section id="servers" class="tabs-container">
+        <h2 class="section-title">قوائم الخوادم والاستضافات الكاملة</h2>
+        
+        <div class="tabs-headers">
+            <button class="tab-btn active" onclick="openTab(event, 'economy')">خوادم اقتصادية</button>
+            <button class="tab-btn" onclick="openTab(event, 'protected')">خوادم محمية كاملة</button>
+            <button class="tab-btn" onclick="openTab(event, 'pro')">خوادم احترافية VDS كاملة</button>
+        </div>
+
+        <!-- 1. خوادم اقتصادية + المنتج التجريبي -->
+        <div id="economy" class="tab-content active">
+            <div class="card" style="border: 2px dashed #3b82f6;">
+                <div class="badge" style="background:#3b82f6">فحص الدفع</div>
+                <h3>منتج تجريبي (Test)</h3>
+                <div class="price">$0.50<span>/تجربة</span></div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-check"></i> منتج مخصص لاختبار السلة وبوابة الدفع</li>
+                </ul>
+                <button class="btn-add" onclick="addToCart('منتج تجريبي (Test)', 0.50)">إضافة للسلة</button>
+            </div>
+            <div class="card">
+                <h3>اقتصادي 1</h3>
+                <div class="price">$10.99</div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-memory"></i> 4GB RAM | 75GB SSD NvME</li>
+                    <li><i class="fa-solid fa-microchip"></i> 3 vCPU | 0.5 Gbps Uplink</li>
+                    <li><i class="fa-solid fa-shield-halved"></i> DDOS Protection</li>
+                </ul>
+                <button class="btn-add" onclick="addToCart('خادم اقتصادي 1', 10.99)">إضافة للسلة</button>
+            </div>
+            <div class="card">
+                <h3>اقتصادي 2</h3>
+                <div class="price">$15.99</div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-memory"></i> 8GB RAM | 95GB SSD NvME</li>
+                    <li><i class="fa-solid fa-microchip"></i> 5 vCPU | 0.5 Gbps Uplink</li>
+                </ul>
+                <button class="btn-add" onclick="addToCart('خادم اقتصادي 2', 15.99)">إضافة للسلة</button>
+            </div>
+            <div class="card">
+                <h3>اقتصادي 3</h3>
+                <div class="price">$20.99</div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-memory"></i> 16GB RAM | 140GB SSD NvME</li>
+                    <li><i class="fa-solid fa-microchip"></i> 6 vCPU | 0.5 Gbps Uplink</li>
+                </ul>
+                <button class="btn-add" onclick="addToCart('خادم اقتصادي 3', 20.99)">إضافة للسلة</button>
+            </div>
+        </div>
+
+        <!-- 2. خوادم محمية كاملة -->
+        <div id="protected" class="tab-content">
+            <div class="card">
+                <h3>لخطة البرونزية</h3>
+                <div class="price">$17.99</div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-memory"></i> 4GB RAM | 90GB SSD</li>
+                    <li><i class="fa-solid fa-microchip"></i> 3 vCPU | 1 Gbit/s</li>
+                </ul>
+                <button class="btn-add" onclick="addToCart('الخطة البرونزية المحمية', 17.99)">إضافة للسلة</button>
+            </div>
+            <div class="card">
+                <h3>الخطة الفضية</h3>
+                <div class="price">$25.99</div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-memory"></i> 8GB RAM | 140GB SSD</li>
+                    <li><i class="fa-solid fa-microchip"></i> 4 vCPU | 1 Gbit/s</li>
+                </ul>
+                <button class="btn-add" onclick="addToCart('الخطة الفضية المحمية', 25.99)">إضافة للسلة</button>
+            </div>
+            <div class="card featured">
+                <div class="badge">الأكثر طلباً</div>
+                <h3>الخطة الذهبية</h3>
+                <div class="price">$34.99</div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-memory"></i> 16GB RAM | 180GB SSD</li>
+                    <li><i class="fa-solid fa-microchip"></i> 5 vCPU | 2 Gbit/s</li>
+                </ul>
+                <button class="btn-add" onclick="addToCart('الخطة الذهبية المحمية', 34.99)">إضافة للسلة</button>
+            </div>
+            <div class="card">
+                <h3>الخطة الألماسية</h3>
+                <div class="price">$55.99</div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-memory"></i> 32GB RAM | 250GB SSD</li>
+                    <li><i class="fa-solid fa-microchip"></i> 6 vCPU | 3 Gbit/s</li>
+                </ul>
+                <button class="btn-add" onclick="addToCart('الخطة الألماسية المحمية', 55.99)">إضافة للسلة</button>
+            </div>
+            <div class="card">
+                <h3>الخطة الزمردية</h3>
+                <div class="price">$110.99</div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-memory"></i> 64GB RAM | 400GB SSD</li>
+                    <li><i class="fa-solid fa-microchip"></i> 8 vCPU | 5 Gbit/s</li>
+                </ul>
+                <button class="btn-add" onclick="addToCart('الخطة الزمردية المحمية', 110.99)">إضافة للسلة</button>
+            </div>
+        </div>
+
+        <!-- 3. خوادم احترافية VDS كاملة -->
+        <div id="pro" class="tab-content">
+            <div class="card">
+                <h3>VDS-1</h3>
+                <div class="price">$35.99</div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-memory"></i> 8GB RAM | 120GB SSD | 4 vCPU</li>
+                    <li><i class="fa-solid fa-wifi"></i> 10 Gbit/s Uplink | Control Panel</li>
+                </ul>
+                <button class="btn-add" onclick="addToCart('خادم VDS-1', 35.99)">الإشتراك</button>
+            </div>
+            <div class="card">
+                <h3>VDS-2</h3>
+                <div class="price">$65.99</div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-memory"></i> 16GB RAM | 220GB SSD | 6 vCPU</li>
+                    <li><i class="fa-solid fa-wifi"></i> 10 Gbit/s Uplink | Control Panel</li>
+                </ul>
+                <button class="btn-add" onclick="addToCart('خادم VDS-2', 65.99)">الإشتراك</button>
+            </div>
+            <div class="card">
+                <h3>VDS-3</h3>
+                <div class="price">$110.99</div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-memory"></i> 32GB RAM | 450GB SSD | 8 vCPU</li>
+                    <li><i class="fa-solid fa-wifi"></i> 10 Gbit/s Uplink | Control Panel</li>
+                </ul>
+                <button class="btn-add" onclick="addToCart('خادم VDS-3', 110.99)">الإشتراك</button>
+            </div>
+            <div class="card">
+                <h3>VDS-4</h3>
+                <div class="price">$160.99</div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-memory"></i> 48GB RAM | 600GB SSD | 10 vCPU</li>
+                    <li><i class="fa-solid fa-wifi"></i> 10 Gbit/s Uplink | Control Panel</li>
+                </ul>
+                <button class="btn-add" onclick="addToCart('خادم VDS-4', 160.99)">الإشتراك</button>
+            </div>
+            <div class="card">
+                <h3>VDS-5</h3>
+                <div class="price">$175.99</div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-memory"></i> 64GB RAM | 1000GB SSD | 12 vCPU</li>
+                    <li><i class="fa-solid fa-wifi"></i> 10 Gbit/s Uplink | Control Panel</li>
+                </ul>
+                <button class="btn-add" onclick="addToCart('خادم VDS-5', 175.99)">الإشتراك</button>
+            </div>
+            <div class="card">
+                <h3>VDS-6</h3>
+                <div class="price">$260.99</div>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-memory"></i> 128GB RAM | 2000GB SSD | 16 vCPU</li>
+                    <li><i class="fa-solid fa-wifi"></i> 10 Gbit/s Uplink | Control Panel</li>
+                </ul>
+                <button class="btn-add" onclick="addToCart('خادم VDS-6', 260.99)">الإشتراك</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ون سينك -->
+    <h2 id="onesync" class="section-title">اشتراكات ون سينك (OneSync)</h2>
+    <section class="grid-section">
+        <div class="card">
+            <h3>ون سينك - 128 لاعب</h3>
+            <div class="price">$27.99</div>
+            <ul class="features-list">
+                <li><i class="fa-solid fa-user-tie"></i> عدد اللاعبين حتى 128 لاعب</li>
+                <li><i class="fa-solid fa-shirt"></i> دعم كامل للملابس | تغيير ألوان السيرفر</li>
+            </ul>
+            <button class="btn-add" onclick="addToCart('ون سينك - 128 لاعب', 27.99)">الإشتراك</button>
+        </div>
+        <div class="card featured">
+            <div class="badge">الأكثر طلباً</div>
+            <h3>ون سينك - 2048 لاعب</h3>
+            <div class="price">$37.99</div>
+            <ul class="features-list">
+                <li><i class="fa-solid fa-user-tie"></i> عدد اللاعبين حتى 2048 لاعب</li>
+                <li><i class="fa-solid fa-star"></i> أيقونة النجمة | خلفية مميزة في قائمة البحث</li>
+            </ul>
+            <button class="btn-add" onclick="addToCart('ون سينك - 2048 لاعب', 37.99)">الإشتراك</button>
+        </div>
+    </section>
+
+    <!-- ملفات ريسبكت -->
+    <h2 id="files" class="section-title">ملفات ريسبكت الكاملة والمابات</h2>
+    <section class="grid-section" style="max-width: 550px;">
+        <div class="card" style="border-color: #eab308;">
+            <h3>ملفات ريسبكت المتكاملة QBCore</h3>
+            <div class="price">$20.00<span>/شامل التركيب والضبط</span></div>
+            <ul class="features-list">
+                <li><i class="fa-solid fa-check-double" style="color:#eab308"></i> ملفات كاملة ونظيفة خالية من الأخطاء</li>
+                <li><i class="fa-solid fa-screwdriver-wrench" style="color:#eab308"></i> تركيب وضبط مجاني بالكامل على خادمك الخاص</li>
+            </ul>
+            <button class="btn-add" style="background-color: #eab308; color: #000;" onclick="addToCart('ملفات ريسبكت الكاملة', 20.00)">اطلب الملفات الآن</button>
+        </div>
+    </section>
+
+    <!-- الأسئلة الشائعة -->
+    <section class="faq-container">
+        <h2 class="section-title">الأسئلة الشائعة (FAQ)</h2>
+        <div class="faq-section">
+            <div class="faq-item">
+                <div class="faq-question">كم يستغرق وصول الخادم؟ <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-answer">يتم تسليم الخادم وضبط البيانات بشكل تلقائي وفوري فور إتمام الدفع، وتصلك البيانات خلال دقائق معدودة.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">كيف يمكنني الدفع؟ <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-answer">نوفر لك طرق دفع آمنة وسريعة بالكامل عن طريق PayPal وبطاقات الفيزا البنكية الائتمانية.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">هل الخوادم متاحة 24 ساعة؟ <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-answer">نعم، جميع الاستضافات والخوادم لدينا تعمل على مدار 24 ساعة بمعدل استقرار Uptime عالي جداً لضمان عدم توقف مشروعك.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نظام لوحة الإدارة السرية لك أنت فقط في أسفل الصفحة -->
+    <section class="admin-section">
+        <h3 style="color:#ef4444;"><i class="fa-solid fa-lock"></i> لوحة إدارة مبيعات المتجر (سرية لصاحب الموقع)</h3>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">لمشاهدة الطلبات والمبيعات الحية، يرجى إدخال كلمة المرور الخاصة بك.</p>
+        <div id="admin-auth-block">
+            <input type="password" id="admin-pass" placeholder="أدخل كلمة مرور الإدارة" style="width:200px; padding:6px; background:#000; border:1px solid #334155; color:#fff; border-radius:4px;">
+            <button onclick="checkAdminAccess()" style="padding:6px 15px; background:red; border:none; color:#fff; border-radius:4px; font-weight:bold; cursor:pointer;">دخول اللوحة</button>
+        </div>
+        <div id="admin-data-block" style="display:none;">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>رقم الطلب</th>
+                        <th>اسم المشتري</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>المنتج المطلوب</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-orders-rows">
+                    <!-- الطلبات تظهر هنا مباشرة بعد أي عملية شراء تجريبية -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="payments">
+        <span>طرق الدفع الآمنة والمدعومة في المتجر: <i class="fa-brands fa-cc-paypal"></i> PayPal والبطاقات الائتمانية</span>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Blue Host. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- السكربتات البرمجية لتشغيل كامل المتجر -->
+    <script>
+        let cart = [];
+        let currentUser = null;
+        let ordersLog = []; // لحفظ مبيعاتك مؤقتاً في جلسة التصفح
+
+        // تشغيل التبويبات
+        function openTab(evt, tabName) {
+            let i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) { tabcontent[i].style.display = "none"; }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) { tablinks[i].classList.remove("active"); }
+            document.getElementById(tabName).style.display = "grid";
+            evt.currentTarget.classList.add("active");
+        }
+
+        // إظهار وإخفاء السلة
+        function toggleCart() { document.getElementById('cart-sidebar').classList.toggle('open'); }
+
+        // فتح وإغلاق قائمة الملف الشخصي المنبثقة
+        function toggleProfileDropdown() {
+            let menu = document.getElementById('profile-dropdown-menu');
+            menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+        }
+
+        // فتح نافذة تسجيل الدخول
+        function openLoginModal() { document.getElementById('login-modal').style.display = 'flex'; }
+        function closeLoginModal() { document.getElementById('login-modal').style.display = 'none'; }
+
+        // نظام تسجيل الدخول المحاكي لطلبك
+        function loginUser(type) {
+            let nameInput = document.getElementById('login-name').value || "نايف الحربي";
+            let emailInput = document.getElementById('login-email').value || "nayef@gmail.com";
+            
+            currentUser = { name: nameInput, email: emailInput };
+            
+            // تحديث الهيدر لإظهار صورة البروفايل
+            document.getElementById('login-trigger-btn').style.display = 'none';
+            document.getElementById('user-profile-block').style.display = 'block';
+            document.getElementById('user-display-name').innerText = currentUser.name;
+            document.getElementById('user-display-email').innerText = currentUser.email;
+            document.getElementById('cart-status-msg').style.display = 'none';
+            
+            closeLoginModal();
+        }
+
+        // تسجيل الخروج
+        function logoutUser() {
+            currentUser = null;
+            document.getElementById('login-trigger-btn').style.display = 'block';
+            document.getElementById('user-profile-block').style.display = 'none';
+            document.getElementById('profile-dropdown-menu').style.display = 'none';
+            cart = [];
+            updateCartUI();
+        }
+
+        // إضافة العناصر للسلة بشروط تسجيل الدخول
+        function addToCart(name, price) {
+            if(!currentUser) {
+                openLoginModal();
+                alert('الرجاء تسجيل الدخول أولاً قبل البدء بإضافة المنتجات والشراء!');
+                return;
+            }
+            cart.push({ name, price });
+            updateCartUI();
+            document.getElementById('cart-sidebar').classList.add('open');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            let cartItemsContainer = document.getElementById('cart-items');
+            let totalValContainer = document.getElementById('cart-total-val');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="color: var(--text-muted); text-align: center;">السلة فارغة حالياً</p>';
+                totalValContainer.innerText = "0.00";
+                document.getElementById('paypal-button-container').innerHTML = '';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                html += `
+                    <div class="cart-item">
+                        <div>
+                            <h4 style="font-size:14px;">${item.name}</h4>
+                            <span style="color:var(--accent-color); font-weight:bold;">$${item.price}</span>
+                        </div>
+                        <button class="btn-remove" onclick="removeFromCart(${index})"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+                total += item.price;
+            });
+            
+            cartItemsContainer.innerHTML = html;
+            totalValContainer.innerText = total.toFixed(2);
+            renderPayPalButton(total.toFixed(2));
+        }
+
+        // بناء زر البايبال ومعالجة الطلبات بعد نجاح الدفع
+        function renderPayPalButton(totalAmount) {
+            document.getElementById('paypal-button-container').innerHTML = '';
+            paypal.Buttons({
+                createOrder: function(data, actions) {
+                    return actions.order.create({ purchase_units: [{ amount: { value: totalAmount } }] });
+                },
+                onApprove: function(data, actions) {
+                    return actions.order.capture().then(function(details) {
+                        
+                        // تخصيص رسالة الشكر المطلوبة
+                        alert('شكراً لاختيارك من متجرنا بلو هوست، تم تسجيل طلبك بنجاح وسنتواصل معك لتسليم خادمك!');
+                        
+                        // توليد رقم طلب عشوائي وحفظه في لوحة التحكم الخاصة بك
+                        let orderId = "#BH-" + Math.floor(100000 + Math.random() * 900000);
+                        cart.forEach(product => {
+                            ordersLog.push({
+                                id: orderId,
+                                buyer: currentUser.name,
+                                email: currentUser.email,
+                                item: product.name
+                            });
+                        });
+                        
+                        // تفريغ السلة وتحديث الواجهة واللوحة
+                        cart = [];
+                        updateCartUI();
+                        refreshAdminTable();
+                        toggleCart();
+                    });
+                }
+            }).render('#paypal-button-container');
+        }
+
+        // التحقق من صلاحية دخول لوحة التحكم السرية (كلمة المرور الافتراضية: admin123)
+        function checkAdminAccess() {
+            let pass = document.getElementById('admin-pass').value;
+            if(pass === "admin123") {
+                document.getElementById('admin-auth-block').style.display = 'none';
+                document.getElementById('admin-data-block').style.display = 'block';
+                refreshAdminTable();
+            } else {
+                alert('كلمة مرور الإدارة خاطئة! أنت لست صاحب الموقع.');
+            }
+        }
+
+        // تحديث جدول الطلبات في لوحة الإدارة
+        function refreshAdminTable() {
+            let container = document.getElementById('admin-orders-rows');
+            if(ordersLog.length === 0) {
+                container.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">لا توجد مبيعات أو طلبات جديدة حالياً.</td></tr>';
+                return;
+            }
+            let html = '';
+            ordersLog.forEach(ord => {
+                html += `<tr>
+                    <td style="color:var(--accent-color); font-weight:bold;">${ord.id}</td>
+                    <td>${ord.buyer}</td>
+                    <td>${ord.email}</td>
+                    <td>${ord.item}</td>
+                    <td style="color:var(--success-color);">مدفوع ومكتمل</td>
+                </tr>`;
+            });
+            container.innerHTML = html;
+        }
+
+        // تشغيل الأسئلة الشائعة
+        document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', () => { item.parentElement.classList.toggle('active'); });
+        });
+    </script>
+</body>
+</html>
